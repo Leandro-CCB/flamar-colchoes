@@ -17,22 +17,54 @@ const MainApp: React.FC = () => {
   const [storeSection, setStoreSection] = useState<'catalogo' | 'sobre' | 'localizacao' | 'blog'>('catalogo');
   const [loginModalOpen, setLoginModalOpen] = useState(false);
 
+  const isErpPath = () => window.location.pathname.replace(/\/+$/, '') === '/erp';
+
+  useEffect(() => {
+    const syncRoute = () => {
+      if (isErpPath()) {
+        if (currentUser) {
+          setEnvironment('erp');
+          setLoginModalOpen(false);
+        } else {
+          setEnvironment('storefront');
+          setLoginModalOpen(true);
+        }
+      } else if (environment === 'erp') {
+        setEnvironment('storefront');
+      }
+    };
+
+    syncRoute();
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, [currentUser, setEnvironment]);
+
   useEffect(() => {
     if (environment === 'erp' && !currentUser) {
       setEnvironment('storefront');
       setLoginModalOpen(true);
+    } else if (environment === 'erp' && currentUser && !isErpPath()) {
+      window.history.pushState(null, '', '/erp');
+    } else if (environment === 'storefront' && isErpPath() && !loginModalOpen) {
+      window.history.pushState(null, '', '/');
     }
-  }, [environment, currentUser, setEnvironment]);
+  }, [environment, currentUser, loginModalOpen, setEnvironment]);
 
   const handleLoginSuccess = () => {
     setLoginModalOpen(false);
     setErpSection('inventory');
     setEnvironment('erp');
+    if (!isErpPath()) {
+      window.history.pushState(null, '', '/erp');
+    }
   };
 
   const handleLoginClose = () => {
     setLoginModalOpen(false);
     setEnvironment('storefront');
+    if (isErpPath()) {
+      window.history.replaceState(null, '', '/');
+    }
   };
 
   return (

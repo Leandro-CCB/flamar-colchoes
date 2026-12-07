@@ -525,35 +525,11 @@ export const StoreFooter: React.FC = () => {
       {/* Barra Final de Rodapé com Aba Exclusiva: ÁREA DO ADMINISTRADOR */}
       <div className="bg-[#120A08] py-5 px-4 sm:px-6 border-t border-white/10">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left text-[11px] text-gray-400">
+          <div className="text-center text-[11px] text-gray-400">
             © {new Date().getFullYear()} {FLAMAR_COMPANY_INFO.name} — CNPJ {FLAMAR_COMPANY_INFO.cnpj} — Rua Jotacá, 378 (Vila Picinin / Pirituba - SP).
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center gap-3">
-            {/* Contador de Visitas no Rodapé */}
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-[11px]">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>Visitas no Site:</span>
-              <strong className="text-white font-mono font-bold">{visits.length}</strong>
-            </div>
-
-            <button
-              onClick={handleOpenAdminErp}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#82260E] to-[#B83918] hover:from-[#9B2E11] hover:to-[#DF6442] text-white font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 border border-[#D4AF37]/60 shadow-lg transition-all cursor-pointer"
-            >
-              <ShieldCheck size={16} className="text-[#D4AF37]" />
-              <span>Área do Administrador</span>
-            </button>
           </div>
         </div>
       </div>
-
-      {/* Modal de Login na Área do Administrador */}
-      <AdminLoginModal
-        isOpen={loginModalOpen}
-        onClose={() => setLoginModalOpen(false)}
-        onSuccess={handleLoginSuccess}
-      />
     </footer>
   );
 };
