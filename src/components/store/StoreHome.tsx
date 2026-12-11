@@ -561,7 +561,9 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
               CATÁLOGO OFICIAL FLAMAR COLCHÕES • PRONTA ENTREGA
             </span>
             <h2 className="text-2xl sm:text-3xl font-serif font-black text-gray-900 mt-0.5">
-              {selectedCategory === 'todos' ? 'Todos os Colchões & Camas Box' : `Filtro Ativo: ${selectedCategory.toUpperCase()}`}
+              {selectedCategory === 'todos'
+                ? (searchQuery.trim() ? `Resultados para "${searchQuery.trim()}"` : 'Todos os Colchões & Camas Box')
+                : `Filtro Ativo: ${selectedCategory.toUpperCase()}`}
               <span className="text-sm font-sans font-semibold text-gray-500 ml-2">
                 ({filteredProducts.length} {filteredProducts.length === 1 ? 'item encontrado' : 'itens encontrados'})
               </span>

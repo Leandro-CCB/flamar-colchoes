@@ -314,7 +314,8 @@ export const PdvView: React.FC = () => {
 
 // ── 2. CONTROLE DE ESTOQUE & TABELA DE PREÇOS (LOJA RUA JOTACÁ) ─────────
 export const InventoryView: React.FC = () => {
-  const { products, adjustStock, upsertProduct } = useFlamar();
+  const { products, adjustStock, upsertProduct, deleteProduct } = useFlamar();
+  const [confirmDeleteProdId, setConfirmDeleteProdId] = useState<string | null>(null);
   const [stockSearch, setStockSearch] = useState('');
   const [selectedProductFilter, setSelectedProductFilter] = useState('');
   const [editingProd, setEditingProd] = useState<Product | null>(null);
@@ -669,14 +670,40 @@ export const InventoryView: React.FC = () => {
                     </div>
                   </td>
                   <td className="py-3 px-4 text-center">
-                    <button
-                      onClick={() => openEditModal(p)}
-                      className="px-3 py-1.5 rounded-xl bg-[#FAF7F4] hover:bg-[#82260E] text-[#82260E] hover:text-white border border-[#82260E]/20 font-bold text-xs inline-flex items-center gap-1.5 transition-all shadow-xs"
-                      title="Editar detalhes do produto"
-                    >
-                      <Edit3 size={13} />
-                      Editar
-                    </button>
+                    <div className="inline-flex items-center justify-center gap-1.5">
+                      <button
+                        onClick={() => openEditModal(p)}
+                        className="px-3 py-1.5 rounded-xl bg-[#FAF7F4] hover:bg-[#82260E] text-[#82260E] hover:text-white border border-[#82260E]/20 font-bold text-xs inline-flex items-center gap-1.5 transition-all shadow-xs"
+                        title="Editar detalhes do produto"
+                      >
+                        <Edit3 size={13} />
+                        Editar
+                      </button>
+                      {confirmDeleteProdId === p.id ? (
+                        <div className="inline-flex items-center gap-1">
+                          <button
+                            onClick={() => { deleteProduct(p.id); setConfirmDeleteProdId(null); }}
+                            className="px-2 py-1 rounded-lg bg-red-600 text-white text-[10px] font-bold hover:bg-red-700"
+                          >
+                            Confirmar
+                          </button>
+                          <button
+                            onClick={() => setConfirmDeleteProdId(null)}
+                            className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 text-[10px] font-bold hover:bg-gray-300"
+                          >
+                            Não
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => setConfirmDeleteProdId(p.id)}
+                          className="p-1.5 rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                          title="Excluir produto"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
