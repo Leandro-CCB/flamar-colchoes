@@ -32,13 +32,34 @@ export const CustomersModuleView: React.FC = () => {
   const [cName, setCName] = useState('');
   const [cPhone, setCPhone] = useState('');
   const [cCpf, setCCpf] = useState('');
-  const [cCep, setCCep] = useState('02930-050');
+  const [cCep, setCCep] = useState('');
   const [cAddress, setCAddress] = useState('');
-  const [cNeighborhood, setCNeighborhood] = useState('Vila Picinin');
+  const [cNeighborhood, setCNeighborhood] = useState('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [formError, setFormError] = useState('');
 
   const handleCreateCustomer = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!cName.trim() || !cPhone.trim()) return;
+    setFormError('');
+    if (!cName.trim()) {
+      setFormError('Nome completo é obrigatório.');
+      return;
+    }
+    const phoneDigits = cPhone.replace(/\D/g, '');
+    if (phoneDigits.length < 10 || phoneDigits.length > 11) {
+      setFormError('Telefone inválido. Informe DDD + número (10 ou 11 dígitos).');
+      return;
+    }
+    const cpfDigits = cCpf.replace(/\D/g, '');
+    if (cpfDigits && (cpfDigits.length !== 11 || /^(\d)\1{10}$/.test(cpfDigits))) {
+      setFormError('CPF inválido. Informe 11 dígitos válidos.');
+      return;
+    }
+    const cepDigits = cCep.replace(/\D/g, '');
+    if (cepDigits && cepDigits.length !== 8) {
+      setFormError('CEP inválido. Informe 8 dígitos.');
+      return;
+    }
 
     addCustomer({
       full_name: cName.trim(),
@@ -54,7 +75,9 @@ export const CustomersModuleView: React.FC = () => {
     setCName('');
     setCPhone('');
     setCCpf('');
+    setCCep('');
     setCAddress('');
+    setCNeighborhood('');
     setShowAddModal(false);
   };
 
@@ -314,22 +337,35 @@ export const CustomersModuleView: React.FC = () => {
                       <div className="flex items-center justify-center gap-1.5">
                         <button
                           onClick={() => setSelectedCustomer(c)}
-                          className="px-2.5 py-1.5 rounded-lg bg-gray-100 hover:bg-[#82260E] hover:text-white text-gray-700 font-bold text-[11px] transition-colors"
+                          className="px-2.5 py-1 rounded-lg bg-[#82260E]/10 text-[#82260E] font-bold text-xs hover:bg-[#82260E] hover:text-white transition-colors"
                           title="Ver ficha completa"
                         >
                           Detalhes
                         </button>
-                        <button
-                          onClick={() => {
-                            if (confirm(`Remover cliente ${c.full_name}?`)) {
-                              deleteCustomer(c.id);
-                            }
-                          }}
-                          className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
-                          title="Excluir"
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                        {confirmDeleteId === c.id ? (
+                          <div className="flex items-center gap-1">
+                            <button
+                              onClick={() => { deleteCustomer(c.id); setConfirmDeleteId(null); }}
+                              className="px-2 py-1 rounded-lg bg-red-600 text-white text-[10px] font-bold hover:bg-red-700"
+                            >
+                              Confirmar
+                            </button>
+                            <button
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 text-[10px] font-bold hover:bg-gray-300"
+                            >
+                              Não
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            onClick={() => setConfirmDeleteId(c.id)}
+                            className="p-1.5 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                            title="Excluir"
+                          >
+                            <Trash2 size={14} />
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

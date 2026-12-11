@@ -18,6 +18,7 @@ import {
 
 export const BlogModuleView: React.FC = () => {
   const { blogPosts, addBlogPost, updateBlogPost, deleteBlogPost } = useFlamar();
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingPost, setEditingPost] = useState<BlogPost | null>(null);
@@ -176,17 +177,30 @@ export const BlogModuleView: React.FC = () => {
                 >
                   <Pencil size={15} />
                 </button>
-                <button
-                  onClick={() => {
-                    if (confirm(`Deseja excluir o artigo "${post.title}"?`)) {
-                      deleteBlogPost(post.id);
-                    }
-                  }}
-                  className="p-2 rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50"
-                  title="Excluir Artigo"
-                >
-                  <Trash2 size={15} />
-                </button>
+                {confirmDeleteId === post.id ? (
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={() => { deleteBlogPost(post.id); setConfirmDeleteId(null); }}
+                      className="px-2 py-1 rounded-lg bg-red-600 text-white text-[10px] font-bold hover:bg-red-700"
+                    >
+                      Confirmar
+                    </button>
+                    <button
+                      onClick={() => setConfirmDeleteId(null)}
+                      className="px-2 py-1 rounded-lg bg-gray-200 text-gray-700 text-[10px] font-bold hover:bg-gray-300"
+                    >
+                      Não
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    onClick={() => setConfirmDeleteId(post.id)}
+                    className="p-2 rounded-xl text-gray-400 hover:text-red-600 hover:bg-red-50"
+                    title="Excluir Artigo"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                )}
               </div>
             </div>
           </div>
