@@ -45,7 +45,7 @@ const MainApp: React.FC = () => {
       setLoginModalOpen(true);
     } else if (environment === 'erp' && currentUser && !isErpPath()) {
       window.history.pushState(null, '', '/erp');
-    } else if (environment === 'storefront' && isErpPath() && !loginModalOpen) {
+    } else if (environment === 'storefront' && isErpPath() && !loginModalOpen && currentUser) {
       window.history.pushState(null, '', '/');
     }
   }, [environment, currentUser, loginModalOpen, setEnvironment]);

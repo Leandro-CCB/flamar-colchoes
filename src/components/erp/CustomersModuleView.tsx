@@ -509,6 +509,11 @@ export const CustomersModuleView: React.FC = () => {
             </div>
 
             <form onSubmit={handleCreateCustomer} className="space-y-3 text-xs">
+              {formError && (
+                <div className="p-2.5 rounded-xl bg-red-50 border border-red-200 text-red-700 font-semibold">
+                  {formError}
+                </div>
+              )}
               <div>
                 <label className="font-bold text-gray-700 block mb-1">Nome Completo *</label>
                 <input

@@ -984,9 +984,10 @@ export const InventoryView: React.FC = () => {
                   <input
                     type="number"
                     step="0.01"
+                    readOnly
                     value={editCashPrice}
-                    onChange={(e) => setEditCashPrice(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-bold text-emerald-700"
+                    className="w-full mt-1 px-3 py-2 border border-emerald-200 rounded-xl bg-emerald-100/70 font-bold text-emerald-900 cursor-not-allowed"
+                    title="Calculado automaticamente com -5% sobre o preço de tabela"
                   />
                 </div>
                 <div className="space-y-1">
