@@ -68,7 +68,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             <span>Área Restrita do Administrador</span>
           </div>
           <p className="text-xs text-gray-300">
-            O acesso administrativo ficará disponível após a configuração do Supabase Auth. As credenciais locais de demonstração foram removidas por segurança.
+            Informe seu e-mail e senha de administrador.
           </p>
         </div>
 

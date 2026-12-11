@@ -72,7 +72,16 @@ const MainApp: React.FC = () => {
       {/* Barra Superior Multi-Ambiente (Loja Virtual <-> ERP Administrativo) */}
       <TopModeSwitcher />
 
-      {environment === 'storefront' ? (
+      {environment === 'erp' && currentUser ? (
+        <ErpLayout />
+      ) : isErpPath() ? (
+        <div className="min-h-screen flex items-center justify-center bg-[#120A08] text-white p-6">
+          <div className="text-center space-y-2">
+            <p className="text-sm font-bold text-[#D4AF37] uppercase tracking-widest">Flamar Colchões — ERP</p>
+            <p className="text-xs text-white/60">Autenticação necessária para acessar a área administrativa.</p>
+          </div>
+        </div>
+      ) : (
         <div className="flex-1 flex flex-col">
           <StoreHeader activeSection={storeSection} setActiveSection={setStoreSection} />
           <main className="flex-1">
@@ -80,16 +89,14 @@ const MainApp: React.FC = () => {
           </main>
           <StoreFooter />
         </div>
-      ) : (
-        <ErpLayout />
       )}
 
       {/* Modais Globais da Loja */}
-      <ProductDetailModal />
-      <CartCheckoutDrawer />
+      {!isErpPath() && <ProductDetailModal />}
+      {!isErpPath() && <CartCheckoutDrawer />}
 
       {/* Consultor Virtual Proativo Leadster no Site */}
-      {environment === 'storefront' && <LeadsterChatWidget />}
+      {environment === 'storefront' && !isErpPath() && !loginModalOpen && <LeadsterChatWidget />}
       <AdminLoginModal
         isOpen={loginModalOpen}
         onClose={handleLoginClose}

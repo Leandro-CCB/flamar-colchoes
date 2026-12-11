@@ -77,8 +77,11 @@ export const LeadsterChatWidget: React.FC = () => {
     }
   }, [messages, isOpen, isTyping]);
 
-  // Proatividade tipo Leadster: chama a atenção após 4 segundos
+  // Proatividade tipo Leadster: chama a atenção após 4 segundos (respeita fechamento na sessão)
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem('flamar_chat_dismissed') === '1') return;
+    } catch {}
     const timer = setTimeout(() => {
       if (!hasOpenedBefore) {
         setShowProactiveBadge(true);
@@ -451,7 +454,11 @@ export const LeadsterChatWidget: React.FC = () => {
               </div>
             </div>
             <button
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+              setIsOpen(false);
+              setShowProactiveBadge(false);
+              try { sessionStorage.setItem('flamar_chat_dismissed', '1'); } catch {}
+            }}
               className="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
             >
               <X size={20} />
