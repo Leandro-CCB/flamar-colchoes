@@ -214,11 +214,25 @@ export async function carregarClientesSupabase(): Promise<CustomerRecord[] | nul
   }
 }
 
+export async function excluirProdutoSupabase(id: string): Promise<void> {
+  try {
+    await supabase.from('flamar_produtos').delete().eq('id', id);
+  } catch {}
+}
+
 export async function salvarClienteSupabase(c: CustomerRecord): Promise<void> {
   try {
     await supabase.from('flamar_clientes').upsert(c);
   } catch (err) {
     console.error('[Flamar Supabase] Erro ao salvar cliente:', err);
+  }
+}
+
+export async function excluirClienteSupabase(id: string): Promise<void> {
+  try {
+    await supabase.from('flamar_clientes').delete().eq('id', id);
+  } catch (err) {
+    console.error('[Flamar Supabase] Erro ao excluir cliente:', err);
   }
 }
 

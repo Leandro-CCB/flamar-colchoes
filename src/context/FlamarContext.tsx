@@ -27,8 +27,10 @@ import { INITIAL_BLOG_POSTS } from '../lib/flamarBlogData';
 import {
   carregarProdutosSupabase,
   salvarProdutoSupabase,
+  excluirProdutoSupabase,
   carregarClientesSupabase,
   salvarClienteSupabase,
+  excluirClienteSupabase,
   carregarPedidosSupabase,
   salvarPedidoSupabase,
   carregarFornecedoresSupabase,
@@ -793,6 +795,7 @@ export const FlamarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const deleteProduct = (productId: string) => {
     setProducts(prev => prev.filter(p => p.id !== productId));
+    excluirProdutoSupabase(productId);
   };
 
   const adjustStock = (productId: string, delta: number, _reason: string) => {
@@ -829,6 +832,7 @@ export const FlamarProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const deleteCustomer = (id: string) => {
     setCustomers(prev => prev.filter(c => c.id !== id));
+    excluirClienteSupabase(id);
   };
 
   // Fornecedores
