@@ -494,8 +494,8 @@ export const CustomersModuleView: React.FC = () => {
 
       {/* ── Modal Cadastro Manual de Cliente ───────────────────── */}
       {showAddModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl my-auto">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-serif font-bold text-gray-900">
                 Novo Cadastro de Cliente

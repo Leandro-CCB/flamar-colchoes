@@ -563,7 +563,7 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
             <h2 className="text-2xl sm:text-3xl font-serif font-black text-gray-900 mt-0.5">
               {selectedCategory === 'todos'
                 ? (searchQuery.trim() ? `Resultados para "${searchQuery.trim()}"` : 'Todos os Colchões & Camas Box')
-                : `Filtro Ativo: ${selectedCategory.toUpperCase()}`}
+                : `Filtro Ativo: ${selectedCategory.toUpperCase()}${searchQuery.trim() ? ` • Busca: "${searchQuery.trim()}"` : ''}`}
               <span className="text-sm font-sans font-semibold text-gray-500 ml-2">
                 ({filteredProducts.length} {filteredProducts.length === 1 ? 'item encontrado' : 'itens encontrados'})
               </span>

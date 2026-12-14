@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useFlamar } from '../../context/FlamarContext';
 import { FlamarLogo } from './FlamarLogo';
+import { supabase } from '../../lib/supabase';
 import {
   Lock,
   User,
@@ -129,6 +130,32 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
           >
             <LogIn size={15} className="text-[#D4AF37]" />
             <span>{loading ? 'Validando...' : 'Acessar Painel'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={async () => {
+              const targetEmail = username.trim().toLowerCase();
+              if (!targetEmail) {
+                setErrorMessage('Informe seu e-mail acima para receber o link de recuperação.');
+                return;
+              }
+              setLoading(true);
+              setErrorMessage('');
+              const { error } = await supabase.auth.resetPasswordForEmail(targetEmail, {
+                redirectTo: `${window.location.origin}/erp`,
+              });
+              setLoading(false);
+              if (error) {
+                setErrorMessage(error.message || 'Não foi possível enviar o e-mail de recuperação.');
+              } else {
+                setErrorMessage('');
+                alert(`Link de recuperação enviado para ${targetEmail}. Verifique sua caixa de entrada.`);
+              }
+            }}
+            className="w-full text-center text-[11px] text-[#FBF1D6]/80 hover:text-[#D4AF37] underline cursor-pointer pt-1"
+          >
+            Esqueci minha senha
           </button>
         </form>
 
