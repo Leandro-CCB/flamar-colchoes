@@ -352,8 +352,9 @@ export const UsersModuleView: React.FC = () => {
                         </button>
                         <button
                           onClick={() => handleDelete(u)}
-                          title="Excluir usuário"
-                          className="p-1.5 rounded-lg border border-red-200 hover:bg-red-50 text-red-600 transition-colors cursor-pointer"
+                          disabled={currentUser?.id === u.id}
+                          title={currentUser?.id === u.id ? 'Você não pode excluir sua própria conta' : 'Excluir usuário'}
+                          className="p-1.5 rounded-lg border border-red-200 hover:bg-red-50 text-red-600 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           <Trash2 size={13} />
                         </button>

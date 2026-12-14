@@ -41,7 +41,7 @@ export const BlogModuleView: React.FC = () => {
     setFormImageUrl('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80');
     setFormAuthor('Especialista Flamar');
     setFormReadTime(5);
-    setFormPublished(true);
+    setFormPublished(false);
     setModalOpen(true);
   };
 

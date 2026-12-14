@@ -412,12 +412,12 @@ export const InventoryView: React.FC = () => {
 
   const [newSku, setNewSku] = useState('');
   const [newName, setNewName] = useState('');
-  const [newBrand, setNewBrand] = useState<Product['brand']>('Luckspuma');
+  const [newBrand, setNewBrand] = useState<Product['brand']>('' as Product['brand']);
   const [newCategory, setNewCategory] = useState<ProductCategory>('colchoes');
-  const [newDimensions, setNewDimensions] = useState('138 x 188 x 24 cm');
+  const [newDimensions, setNewDimensions] = useState('');
   const [newPrice, setNewPrice] = useState('');
   const [newCost, setNewCost] = useState('');
-  const [newStock, setNewStock] = useState('5');
+  const [newStock, setNewStock] = useState('');
 
   const totalUnits = products.reduce((acc, p) => acc + p.stock_qty, 0);
   const totalCostValue = products.reduce((acc, p) => acc + p.cost_price * p.stock_qty, 0);
