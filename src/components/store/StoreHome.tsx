@@ -698,7 +698,8 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
                     >
                       <ShoppingCart size={15} />
                       <span>
-                        {product.name.toLowerCase().includes('sob consulta')
+                        {[product.name, product.brand, product.category]
+                          .some((f) => String(f || '').toLowerCase().includes('sob consulta'))
                           ? 'Consultar Preço'
                           : 'Comprar Agora'}
                       </span>
