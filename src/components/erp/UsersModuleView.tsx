@@ -432,10 +432,11 @@ export const UsersModuleView: React.FC = () => {
                     Senha de Acesso *
                   </label>
                   <input
-                    type="text"
+                    type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Ex: 123456"
+                    placeholder="Mínimo 8 caracteres (letras e números)"
+                    minLength={8}
                     required
                     className="w-full px-3 py-2 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#82260E] text-xs font-mono"
                   />

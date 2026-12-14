@@ -182,7 +182,7 @@ export const SettingsModuleView: React.FC = () => {
           <div className="p-4 rounded-xl bg-gray-50 border border-gray-100">
             <span className="text-[11px] font-semibold text-gray-400 uppercase">Razão / Marca</span>
             <div className="text-sm font-bold text-gray-800 mt-0.5">Flamar Colchões</div>
-            <div className="text-xs text-gray-500">Tradição desde 1987 (37 anos)</div>
+            <div className="text-xs text-gray-500">Tradição desde 1989 (37 anos)</div>
           </div>
 
           <div className="p-4 rounded-xl bg-gray-50 border border-gray-100">
