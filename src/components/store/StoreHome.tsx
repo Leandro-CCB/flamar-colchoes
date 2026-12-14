@@ -575,7 +575,7 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
               onClick={() => setSelectedCategory('todos')}
               className="text-xs font-bold text-[#82260E] hover:underline"
             >
-              Limpar Filtro (Ver Todos os {products.length} Produtos)
+              Limpar Categoria
             </button>
           )}
         </div>
@@ -698,7 +698,7 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
                     >
                       <ShoppingCart size={15} />
                       <span>
-                        {[product.name, product.brand, product.category, ...(product.tags || [])]
+                        {[product.name, product.brand, product.category, product.short_description, product.full_description, ...(product.tags || [])]
                           .some((f) => String(f || '').toLowerCase().includes('sob consulta'))
                           ? 'Consultar Preço'
                           : 'Comprar Agora'}
