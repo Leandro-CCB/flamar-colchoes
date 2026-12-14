@@ -31,6 +31,7 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [infoMessage, setInfoMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
   if (!isOpen) return null;
@@ -77,6 +78,12 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
           <div className="mt-4 p-3 rounded-xl bg-red-950/80 border border-red-500/60 text-red-200 text-xs font-medium flex items-center gap-2">
             <AlertCircle size={16} className="text-red-400 shrink-0" />
             <span>{errorMessage}</span>
+          </div>
+        )}
+        {infoMessage && (
+          <div className="mt-4 p-3 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-emerald-200 text-xs font-medium flex items-center gap-2">
+            <ShieldCheck size={16} className="text-emerald-400 shrink-0" />
+            <span>{infoMessage}</span>
           </div>
         )}
 
@@ -136,8 +143,13 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             type="button"
             onClick={async () => {
               const targetEmail = username.trim().toLowerCase();
+              setInfoMessage('');
               if (!targetEmail) {
-                setErrorMessage('Informe seu e-mail acima para receber o link de recuperação.');
+                setErrorMessage('Informe seu e-mail no campo abaixo para receber o link de recuperação.');
+                return;
+              }
+              if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
+                setErrorMessage('Formato de e-mail inválido. Verifique o endereço digitado.');
                 return;
               }
               setLoading(true);
@@ -147,10 +159,17 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               });
               setLoading(false);
               if (error) {
-                setErrorMessage(error.message || 'Não foi possível enviar o e-mail de recuperação.');
+                const msg = String(error.message || '').toLowerCase();
+                if (msg.includes('invalid format') || msg.includes('validate email')) {
+                  setErrorMessage('Formato de e-mail inválido.');
+                } else if (msg.includes('rate limit') || msg.includes('too many')) {
+                  setErrorMessage('Muitas tentativas. Aguarde alguns minutos e tente novamente.');
+                } else {
+                  setErrorMessage('Não foi possível enviar o e-mail de recuperação.');
+                }
               } else {
                 setErrorMessage('');
-                alert(`Link de recuperação enviado para ${targetEmail}. Verifique sua caixa de entrada.`);
+                setInfoMessage(`Se o e-mail ${targetEmail} estiver cadastrado, enviamos o link de recuperação.`);
               }
             }}
             className="w-full text-center text-[11px] text-[#FBF1D6]/80 hover:text-[#D4AF37] underline cursor-pointer pt-1"

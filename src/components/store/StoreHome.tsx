@@ -697,7 +697,11 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
                       className="col-span-3 py-2.5 px-3 rounded-xl bg-[#82260E] hover:bg-[#681E0B] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm transition-all"
                     >
                       <ShoppingCart size={15} />
-                      <span>Comprar Agora</span>
+                      <span>
+                        {product.name.toLowerCase().includes('sob consulta')
+                          ? 'Consultar Preço'
+                          : 'Comprar Agora'}
+                      </span>
                     </button>
                   </div>
                 </div>
