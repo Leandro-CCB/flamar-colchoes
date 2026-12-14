@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useFlamar } from '../../context/FlamarContext';
 import { FlamarLogo } from './FlamarLogo';
 import { supabase } from '../../lib/supabase';
@@ -33,6 +33,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   const [errorMessage, setErrorMessage] = useState('');
   const [infoMessage, setInfoMessage] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    setErrorMessage('');
+    setInfoMessage('');
+  }, []);
 
   if (!isOpen) return null;
 
