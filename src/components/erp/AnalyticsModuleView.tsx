@@ -126,7 +126,7 @@ export const AnalyticsModuleView: React.FC = () => {
     const mapaHoras: Record<number, number> = {};
     for (let i = 0; i < 24; i++) mapaHoras[i] = 0;
 
-    visits.forEach((v) => {
+    visitasFiltradas.forEach((v) => {
       const h = typeof v.hour === 'number' ? v.hour : new Date(v.timestamp).getHours();
       mapaHoras[h] = (mapaHoras[h] || 0) + 1;
     });
@@ -145,12 +145,12 @@ export const AnalyticsModuleView: React.FC = () => {
       total: topQtd,
       mapaHoras
     };
-  }, [visits]);
+  }, [visitasFiltradas]);
 
   // 6. Dia da Semana com Mais Movimento
   const diaSemanaMaisAcessado = useMemo(() => {
     const contagem = [0, 0, 0, 0, 0, 0, 0];
-    visits.forEach((v) => {
+    visitasFiltradas.forEach((v) => {
       const d = typeof v.dayOfWeek === 'number' ? v.dayOfWeek : new Date(v.timestamp).getDay();
       contagem[d] = (contagem[d] || 0) + 1;
     });

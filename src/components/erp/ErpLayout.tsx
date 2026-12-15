@@ -75,8 +75,8 @@ export const ErpLayout: React.FC = () => {
     {
       id: 'blog',
       label: 'Blog do Sono',
-      icon: <BookOpen size={16} />,
-      badge: '3'
+      icon: <BookOpen size={18} />,
+      badge: '3 publicados'
     },
     {
       id: 'settings',
