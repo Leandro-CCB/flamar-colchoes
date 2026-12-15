@@ -757,6 +757,7 @@ export const InventoryView: React.FC = () => {
                   onChange={(e) => setNewBrand(e.target.value as Product['brand'])}
                   className="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white"
                 >
+                  <option value="">Selecione a marca...</option>
                   <option value="Luckspuma">Luckspuma</option>
                   <option value="Castor">Castor</option>
                   <option value="FA Maringá">FA Maringá</option>
