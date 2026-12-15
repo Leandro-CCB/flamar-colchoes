@@ -769,6 +769,7 @@ export const InventoryView: React.FC = () => {
                   onChange={(e) => setNewCategory(e.target.value as ProductCategory)}
                   className="w-full px-3 py-2.5 rounded-xl border border-gray-300 bg-white"
                 >
+                  <option value="">Selecione a categoria...</option>
                   <option value="colchoes">Colchões</option>
                   <option value="cama_box">Cama Box</option>
                   <option value="box_bau">Box Baú</option>

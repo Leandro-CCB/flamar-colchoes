@@ -105,7 +105,7 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
     if (p.on_consultation) {
       recordProductClick(p, 'click_whatsapp');
       const msg = encodeURIComponent(`Olá! Gostaria de consultar o preço e condições do produto: ${p.name} (SKU: ${p.sku}).`);
-      window.open(`https://wa.me/5511945440640?text=${msg}`, '_blank', 'noopener,noreferrer');
+      window.open(`https://wa.me/${whatsappNumber}?text=${msg}`, '_blank', 'noopener,noreferrer');
       return;
     }
     recordProductClick(p, 'click_buy');
@@ -294,8 +294,25 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
               />
             </div>
 
-            <div className="prose prose-brand max-w-none text-gray-800 leading-relaxed text-sm sm:text-base whitespace-pre-line space-y-4">
-              {selectedPost.content}
+            <div className="prose prose-brand max-w-none text-gray-800 leading-relaxed text-sm sm:text-base space-y-3">
+              {selectedPost.content.split('\n').map((line, i) => {
+                const trimmed = line.trim();
+                if (!trimmed) return <div key={i} className="h-1" />;
+                const renderBold = (txt: string) =>
+                  txt.split(/\*\*(.+?)\*\*/g).map((part, idx) =>
+                    idx % 2 === 1 ? <strong key={idx} className="font-bold text-gray-900">{part}</strong> : part
+                  );
+                if (trimmed.startsWith('### ')) {
+                  return <h3 key={i} className="text-lg font-serif font-bold text-[#82260E] pt-3">{renderBold(trimmed.slice(4))}</h3>;
+                }
+                if (trimmed.startsWith('## ')) {
+                  return <h2 key={i} className="text-xl font-serif font-bold text-gray-900 pt-4">{renderBold(trimmed.slice(3))}</h2>;
+                }
+                if (trimmed.startsWith('- ')) {
+                  return <li key={i} className="ml-5 list-disc">{renderBold(trimmed.slice(2))}</li>;
+                }
+                return <p key={i}>{renderBold(trimmed)}</p>;
+              })}
             </div>
 
             <div className="p-6 rounded-2xl bg-[#FFF7F4] border border-[#FCD5C8] flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
