@@ -336,7 +336,7 @@ export const BlogModuleView: React.FC = () => {
                   type="submit"
                   className="px-5 py-2 rounded-xl bg-[#82260E] hover:bg-[#681E0B] text-white font-bold"
                 >
-                  {editingPost ? 'Salvar Alterações' : 'Publicar Artigo'}
+                  {editingPost ? 'Salvar Alterações' : formPublished ? 'Publicar Artigo' : 'Salvar Rascunho'}
                 </button>
               </div>
             </form>

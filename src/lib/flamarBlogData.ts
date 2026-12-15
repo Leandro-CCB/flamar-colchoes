@@ -39,7 +39,7 @@ Venha testar o conforto na nossa loja física em Pirituba/SP ou converse agora c
     category: 'Tecnologia do Sono',
     author: 'Consultoria do Sono Flamar',
     readTimeMinutes: 6,
-    imageUrl: 'https://images.unsplash.com/photo-1540518614846-7ede433c4ef3?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80',
     summary: 'Descubra a diferença prática entre o sistema de molas pocket (que não balança o parceiro) e o suporte anatômico da espuma.',
     published: true,
     publishedAt: '2026-11-03',
