@@ -102,12 +102,13 @@ export const StoreHome: React.FC<StoreHomeProps> = ({
   });
 
   const handleBuyNow = (p: Product) => {
-    recordProductClick(p, 'click_buy');
     if (p.on_consultation) {
+      recordProductClick(p, 'click_whatsapp');
       const msg = encodeURIComponent(`Olá! Gostaria de consultar o preço e condições do produto: ${p.name} (SKU: ${p.sku}).`);
       window.open(`https://wa.me/5511945440640?text=${msg}`, '_blank', 'noopener,noreferrer');
       return;
     }
+    recordProductClick(p, 'click_buy');
     addToCart(p, 1);
     setIsCartDrawerOpen(true);
   };

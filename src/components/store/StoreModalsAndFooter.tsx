@@ -114,18 +114,31 @@ export const ProductDetailModal: React.FC = () => {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2.5">
-                <button
-                  onClick={() => {
-                    recordProductClick(selectedProductModal, 'click_buy');
-                    addToCart(selectedProductModal, 1);
-                    setSelectedProductModal(null);
-                    setIsCartDrawerOpen(true);
-                  }}
-                  className="flex-1 py-3 px-4 rounded-xl bg-[#82260E] hover:bg-[#681E0B] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow"
-                >
-                  <ShoppingCart size={16} />
-                  <span>Adicionar ao Pedido</span>
-                </button>
+                {selectedProductModal.on_consultation ? (
+                  <a
+                    href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Olá! Gostaria de consultar o preço e condições do produto: ${selectedProductModal.name} (SKU: ${selectedProductModal.sku}).`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => recordProductClick(selectedProductModal, 'click_whatsapp')}
+                    className="flex-1 py-3 px-4 rounded-xl bg-[#82260E] hover:bg-[#681E0B] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow"
+                  >
+                    <MessageCircle size={16} />
+                    <span>Consultar Preço</span>
+                  </a>
+                ) : (
+                  <button
+                    onClick={() => {
+                      recordProductClick(selectedProductModal, 'click_buy');
+                      addToCart(selectedProductModal, 1);
+                      setSelectedProductModal(null);
+                      setIsCartDrawerOpen(true);
+                    }}
+                    className="flex-1 py-3 px-4 rounded-xl bg-[#82260E] hover:bg-[#681E0B] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow"
+                  >
+                    <ShoppingCart size={16} />
+                    <span>Adicionar ao Pedido</span>
+                  </button>
+                )}
 
                 <a
                   href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Olá Flamar Colchões! Tenho interesse no produto: ${selectedProductModal.name} (SKU ${selectedProductModal.sku}) por R$ ${selectedProductModal.cash_price.toFixed(2)} à vista.`)}`}

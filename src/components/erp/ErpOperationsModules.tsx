@@ -413,7 +413,7 @@ export const InventoryView: React.FC = () => {
   const [newSku, setNewSku] = useState('');
   const [newName, setNewName] = useState('');
   const [newBrand, setNewBrand] = useState<Product['brand']>('' as Product['brand']);
-  const [newCategory, setNewCategory] = useState<ProductCategory>('colchoes');
+  const [newCategory, setNewCategory] = useState<ProductCategory>('' as ProductCategory);
   const [newDimensions, setNewDimensions] = useState('');
   const [newPrice, setNewPrice] = useState('');
   const [newCost, setNewCost] = useState('');

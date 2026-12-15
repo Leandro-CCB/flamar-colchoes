@@ -445,7 +445,7 @@ export const AnalyticsModuleView: React.FC = () => {
                         <div>
                           <div className="font-bold text-gray-900 text-sm">{item.name}</div>
                           <div className="text-[11px] text-gray-500">
-                            Categoria: <span className="font-semibold uppercase text-brand-800">{item.cat}</span> • Preço: <strong className="text-emerald-700">R$ {prodReal?.cash_price?.toFixed(2) || '-'}</strong>
+                            Categoria: <span className="font-semibold uppercase text-brand-800">{item.cat}</span> • Preço: <strong className="text-emerald-700">R$ {prodReal?.cash_price ? prodReal.cash_price.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '-'}</strong>
                           </div>
                         </div>
                       </div>
