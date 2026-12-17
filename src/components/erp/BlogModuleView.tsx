@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useFlamar } from '../../context/FlamarContext';
 import { BlogPost } from '../../types/database';
+import { otimizarImagem, uploadFotoProduto } from '../../lib/supabase';
 import {
   BookOpen,
   Plus,
@@ -13,7 +14,8 @@ import {
   User,
   Clock,
   Sparkles,
-  Image as ImageIcon
+  Image as ImageIcon,
+  Upload
 } from 'lucide-react';
 
 export const BlogModuleView: React.FC = () => {
@@ -28,6 +30,7 @@ export const BlogModuleView: React.FC = () => {
   const [formSummary, setFormSummary] = useState('');
   const [formContent, setFormContent] = useState('');
   const [formImageUrl, setFormImageUrl] = useState('');
+  const [uploadingImg, setUploadingImg] = useState(false);
   const [formAuthor, setFormAuthor] = useState('Especialista Flamar');
   const [formReadTime, setFormReadTime] = useState(5);
   const [formPublished, setFormPublished] = useState(true);
@@ -277,14 +280,48 @@ export const BlogModuleView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block font-bold text-gray-700 mb-1">URL da Imagem de Capa</label>
-                <input
-                  type="url"
-                  placeholder="https://..."
-                  value={formImageUrl}
-                  onChange={(e) => setFormImageUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-gray-300"
-                />
+                <label className="block font-bold text-gray-700 mb-1">Imagem de Capa (Upload ou URL)</label>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    placeholder="https://..."
+                    value={formImageUrl}
+                    onChange={(e) => setFormImageUrl(e.target.value)}
+                    className="flex-1 px-3 py-2 rounded-xl border border-gray-300"
+                  />
+                  <label className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white font-bold cursor-pointer shrink-0 transition-colors">
+                    <Upload size={15} />
+                    <span>{uploadingImg ? 'Enviando...' : 'Fazer Upload'}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      disabled={uploadingImg}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingImg(true);
+                        try {
+                          const blob = await otimizarImagem(file);
+                          const url = await uploadFotoProduto(blob, `blog-${Date.now()}`);
+                          setFormImageUrl(url);
+                        } catch (err: any) {
+                          alert(err?.message || 'Erro ao enviar imagem.');
+                        } finally {
+                          setUploadingImg(false);
+                          e.target.value = '';
+                        }
+                      }}
+                    />
+                  </label>
+                </div>
+                {formImageUrl && (
+                  <img
+                    src={formImageUrl}
+                    alt="Prévia da capa"
+                    className="mt-2 h-24 w-40 object-cover rounded-lg border border-gray-200"
+                  />
+                )}
               </div>
 
               <div>
